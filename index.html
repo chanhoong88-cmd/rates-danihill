@@ -91,6 +91,9 @@ table.rates{width:100%;border-collapse:separate;border-spacing:4px;font-variant-
 /* Add-ons */
 .addons{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;border-top:1px solid var(--ink)}
 .addon{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.addon-stay{flex-direction:column;align-items:stretch;gap:8px}
+.addon-stay .addon-row{display:flex;justify-content:space-between;gap:16px}
+.addon-stay .book-link{margin-top:0}
 .addon span{min-width:0}
 .addon em{font-style:normal;color:var(--muted);font-size:12.5px;display:block}
 .addon b{white-space:nowrap;font-weight:600}
@@ -130,7 +133,22 @@ table.rates{width:100%;border-collapse:separate;border-spacing:4px;font-variant-
 .cta p{color:var(--muted);margin:12px auto 26px;max-width:48ch}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--slate);color:var(--bg);text-decoration:none;padding:14px 26px;font-weight:600;letter-spacing:.06em;font-size:13.5px;text-transform:uppercase}
 .btn:hover{background:var(--ink)}
-.btn:focus-visible,.copy:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.btn:focus-visible,.copy:focus-visible,.book-link:focus-visible,.stay .btn:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.book-link{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--slate);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:4px}
+.book-link:hover{color:var(--brass)}
+
+/* Overnight stays */
+.stays{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stay{background:var(--surface);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;min-width:0}
+.stay h3{font-size:22px}
+.stay .meta{color:var(--muted);font-size:13px;margin-top:2px}
+.stay .price{margin-top:14px}
+.stay .btn{margin-top:16px;justify-content:center;text-align:center;padding:12px 14px;font-size:12px;letter-spacing:.04em;white-space:normal;line-height:1.35}
+.stay-note{margin:16px 0 0;color:var(--muted);font-size:13.5px}
+.cta .stay-alt{margin:18px auto 0;max-width:48ch}
+.cta .stay-alt a{display:inline-block;text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:4px}
+.cta .stay-alt a:hover{color:var(--brass)}
+.terms .book-link{display:inline-block;margin-top:4px;font-size:13px;letter-spacing:.02em;text-transform:none}
 .contact{margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;font-size:14px;color:var(--muted)}
 .contact b{color:var(--ink);font-weight:600}
 .contact a.wa{text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:4px}
@@ -140,15 +158,19 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;text-align:cente
 
 @media (max-width:820px){
   .intro{grid-template-columns:1fr;gap:28px;padding-block:40px 8px}
+  .stays{grid-template-columns:1fr}
+  .addons{grid-template-columns:1fr}
   .terms{grid-template-columns:1fr 1fr}.terms .wide{grid-column:span 2}
 }
 @media (max-width:620px){
   .table-scroll{display:none}.cards{display:grid}
   .addons{grid-template-columns:1fr}
+  .stays{grid-template-columns:1fr}
   .terms{grid-template-columns:1fr}.terms .wide{grid-column:auto}.terms .wide ul{columns:1}
   .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:130px}
   .g1,.g2{grid-column:span 2;grid-row:span 2}.g3,.g4{grid-column:span 1;grid-row:span 1}.g5{grid-column:span 2;grid-row:span 2}
   .hero{min-height:520px}
+  .addon-stay .addon-row{flex-direction:column;align-items:flex-start;gap:4px}
 }
 @media (prefers-reduced-motion:no-preference){.btn{transition:background .2s}}
 </style>
@@ -205,13 +227,42 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;text-align:cente
     </div>
   </section>
 
+  <section class="wrap" id="stays">
+    <div class="sec-head">
+      <h2>Overnight Stays</h2>
+      <p>Hosted residences · stays only · prices in Ringgit Malaysia</p>
+    </div>
+    <div class="stays">
+      <article class="stay">
+        <h3>Villa Dani</h3>
+        <div class="meta">Up to 15 pax</div>
+        <div class="price">from RM5,000 / night</div>
+        <a class="btn" href="https://booknow.accelgroup.asia/book?residence=villa-dani" target="_blank" rel="noopener">Check availability &amp; book online</a>
+      </article>
+      <article class="stay">
+        <h3>The Mansion</h3>
+        <div class="meta">Up to 15 pax</div>
+        <div class="price">from RM8,000 / night</div>
+        <a class="btn" href="https://booknow.accelgroup.asia/book?residence=the-mansion" target="_blank" rel="noopener">Check availability &amp; book online</a>
+      </article>
+      <article class="stay">
+        <h3>Dani Hill Estate</h3>
+        <div class="meta">The Mansion + Villa Dani · up to 30 pax</div>
+        <div class="price">from RM12,000 / night</div>
+        <a class="btn" href="https://booknow.accelgroup.asia/book?residence=dani-hill-estate" target="_blank" rel="noopener">Check availability &amp; book online</a>
+      </article>
+    </div>
+    <p class="stay-note">Overnight stays can be booked online. Wedding and event packages are confirmed by WhatsApp enquiry.</p>
+  </section>
+
   <section class="wrap" id="addons">
     <div class="sec-head"><h2>Add-Ons &amp; Surcharges</h2><p>Prices in Ringgit Malaysia</p></div>
     <div class="addons">
       <div class="addon"><span>Additional hour<em>Subject to availability</em></span><b>RM1,000 / hr</b></div>
       <div class="addon"><span>Large event surcharge<em>Above 300 pax, up to 500 pax</em></span><b>RM3,000</b></div>
-      <div class="addon"><span>Overnight at Villa Dani<em>Up to 15 pax</em></span><b>from RM5,000 / night</b></div>
-      <div class="addon"><span>Overnight at The Mansion<em>Up to 15 pax</em></span><b>from RM8,000 / night</b></div>
+      <div class="addon addon-stay"><div class="addon-row"><span>Overnight at Villa Dani<em>Up to 15 pax</em></span><b>from RM5,000 / night</b></div><a class="book-link" href="https://booknow.accelgroup.asia/book?residence=villa-dani" target="_blank" rel="noopener">Check availability &amp; book online</a></div>
+      <div class="addon addon-stay"><div class="addon-row"><span>Overnight at The Mansion<em>Up to 15 pax</em></span><b>from RM8,000 / night</b></div><a class="book-link" href="https://booknow.accelgroup.asia/book?residence=the-mansion" target="_blank" rel="noopener">Check availability &amp; book online</a></div>
+      <div class="addon addon-stay"><div class="addon-row"><span>Overnight at Dani Hill Estate<em>The Mansion + Villa Dani · up to 30 pax</em></span><b>from RM12,000 / night</b></div><a class="book-link" href="https://booknow.accelgroup.asia/book?residence=dani-hill-estate" target="_blank" rel="noopener">Check availability &amp; book online</a></div>
       <div class="addon"><span>Cleaning surcharge<em>Charged only if rubbish and the event area are not cleared</em></span><b>RM5,000</b></div>
     </div>
     <div class="note"><b>Please note</b>
@@ -242,7 +293,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;text-align:cente
         <li>Only pre-cooked or catered food is permitted.</li></ul></div>
       <div><h3>Arrival &amp; Departure</h3><ul>
         <li>Check-in and check-out times follow your booked package.</li>
-        <li>Overnight stays accommodate up to 30 pax: 15 at The Mansion and 15 at Villa Dani.</li>
+        <li>Overnight stays accommodate up to 30 pax: 15 at The Mansion and 15 at Villa Dani.<br><a class="book-link" href="https://booknow.accelgroup.asia/book?residence=dani-hill-estate" target="_blank" rel="noopener">Check availability &amp; book online</a></li>
         <li>Guests are asked to observe all house rules.</li></ul></div>
       <div><h3>Security Deposit</h3><ul>
         <li>A RM3,000 security deposit is required.</li>
@@ -283,6 +334,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;text-align:cente
     <h2>Begin Your Celebration With Us</h2>
     <p>Tell us your preferred date, guest count and package, and we'll confirm availability.</p>
     <a class="btn" href="https://wa.me/60193202093?text=Hi%20Dani%20Hill%2C%20I%27d%20like%20to%20check%20availability%20for%20my%20event." target="_blank" rel="noopener">WhatsApp us</a>
+    <p class="stay-alt">Overnight stay only?<br><a href="#stays">Check availability &amp; book online</a></p>
     <div class="contact">
       <span>WhatsApp <a class="wa" href="https://wa.me/60193202093?text=Hi%20Dani%20Hill%2C%20I%27d%20like%20to%20check%20availability%20for%20my%20event." target="_blank" rel="noopener"><b>019-320 2093</b></a></span>
       <span>Web <a href="https://www.danihill.my" target="_blank" rel="noopener"><b>www.danihill.my</b></a></span>
